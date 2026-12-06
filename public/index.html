@@ -1172,13 +1172,13 @@
        Performance notes:
        - only the 3 visible cards are painted (the rest are visibility:hidden, so no layers and no raster)
        - upcoming photos are decoded ahead of time (img.decode) so nothing is decoded while a card moves
-       - the first 3 photos load with the page, the rest wait until the page is idle
+       - all photos (up to 12) are requested together with the page, so the count appears once, e.g. 1 / 10
        - dragging only touches the top card's transform, throttled to one write per animation frame
        - the background is told to ease off for the length of each move                                    */
     (function () {
       var el = $('#photos'), counter = $('#photo-n');
       if (!el) return;
-      var EAGER = 3, BATCH = 8, MAX = 200, imgs = [], cur = 0, n = 0, busyT = 0, lastMove = 0, done = false;
+      var EAGER = 12, BATCH = 12, MAX = 200, imgs = [], cur = 0, n = 0, busyT = 0, lastMove = 0, done = false;
       var POS = [
         'translate3d(0, 0, 0) rotate(0deg) scale(1)',
         'translate3d(22px, -8px, 0) rotate(6deg) scale(.95)',
