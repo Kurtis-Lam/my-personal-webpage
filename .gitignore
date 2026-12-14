@@ -2,8 +2,8 @@
 .firebaserc
 node_modules/
 
-public/birthday.html
 public/assets/me/
-firebase.json
 *txt*
 *zip*
+.DS_Store
+credentials/
