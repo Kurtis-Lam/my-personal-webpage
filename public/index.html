@@ -225,6 +225,8 @@
     .about-text { padding: 30px; display: grid; gap: 16px; font-size: 1.07rem; }
     .about-text p { color: var(--muted); }
     .about-text p strong { color: var(--text); font-weight: 500; }
+    .about-text p a { color: var(--cyan); border-bottom: 1px solid rgba(103, 232, 249, .4); transition: border-color .2s, color .2s; }
+    .about-text p a:hover { color: #fff; border-color: #fff; }
     .facts { padding: 26px 28px; }
     .facts h3 { font-size: 1rem; font-family: var(--mono); font-weight: 600; color: var(--cyan); margin-bottom: 14px; letter-spacing: .04em; }
     .facts li { display: flex; justify-content: space-between; gap: 18px; padding: 11px 0; border-top: 1px solid var(--line); font-size: .95rem; }
@@ -406,8 +408,8 @@
     .palette-foot kbd { margin-right: 3px; }
     #pal-count { margin-left: auto; }
 
-    /* ---------- One-line tool cards (Extras) ---------- */
-    .xlines { grid-column: 1 / -1; display: grid; gap: 10px; }
+    /* ---------- One-line tool cards (Work) ---------- */
+    .xlines { margin-top: 24px; display: grid; gap: 10px; }
     .xlines-label { margin: 6px 2px 0; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
     .xline { display: flex; align-items: center; gap: 14px; padding: 11px 16px; border-radius: 14px; }
     .xline.hoverable:hover { transform: translateY(-2px); }
@@ -583,8 +585,6 @@
           <a href="#about">About</a>
           <a href="#services">Services</a>
           <a href="#work">Work</a>
-          <a href="#story">Story</a>
-          <a href="#extras">Extras</a>
           <a href="#hire">Hire me</a>
         </nav>
 
@@ -663,7 +663,7 @@
           <div class="about-grid">
             <div class="card about-text reveal">
               <p>Hey, I'm <strong>Kurtis</strong>. I live in <strong>Hong Kong</strong>, I'm still a student (currently G11 preparing for IB exams), and I like to code stuff because I enjoy it. I like projects where the results are simple yet useful.</p>
-              <p>I've shipped a <strong>Student Union website for my schools (voluntarily)</strong>, a <strong>SVT based game</strong>, an <strong>IB study app</strong>, a <strong>wallpaper app for Huawei phones</strong> , a <strong>terminal coding assistant</strong> that runs open-source models on your own machine, a <strong>versatile Discord bot</strong> named Utilities, and lots more...</p>
+              <p>I've shipped a website for <a href="https://gtcsu-aurora.web.app" target="_blank" rel="noopener noreferrer">Aurora</a>, my school's 2627 Student Union, <a href="https://capiarteiros.pages.dev/" target="_blank" rel="noopener noreferrer">CapiArte</a>, a commission marketplace for Brazilian artists, designers, and shops, <a href="https://svt-match.web.app" target="_blank" rel="noopener noreferrer">SVT Match</a>, a SVT-based game, <a href="https://ktown-45.web.app" target="_blank" rel="noopener noreferrer">kTown</a>, an IB study app, <a href="https://github.com/Kurtis-Lam/utilities" target="_blank" rel="noopener noreferrer">Utilities</a>, a versatile Discord bot, and <a href="https://github.com/Kurtis-Lam?tab=repositories" target="_blank" rel="noopener noreferrer">more</a>...</p>
               <p>I also test things for vulnerabilities, explore new tech stuff, play around with LLMs, (and type on Monkeytype). If you have a problem that can be solved with code, I'd love to hear it and help out.</p>
             </div>
 
@@ -761,7 +761,7 @@
           </div>
 
           <div class="filters reveal" role="group" aria-label="Filter projects">
-            <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span class="mono" id="count-all">6</span></button>
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span class="mono" id="count-all">10</span></button>
             <button class="filter" type="button" data-filter="web" aria-pressed="false">Projects</button>
             <button class="filter" type="button" data-filter="tools" aria-pressed="false">Small Utilities</button>
             <button class="filter" type="button" data-filter="apps" aria-pressed="false">Apps &amp; CLI</button>
@@ -775,6 +775,34 @@
           </div>
 
           <div class="proj-grid" id="proj-grid">
+            <article class="card proj hoverable reveal" data-dev="2026-12-27" data-cat="apps tools" style="--a:#fb923c">
+              <div class="proj-top"><span class="pill new">New · App + CLI</span></div>
+              <div class="proj-title"><h3><a href="https://github.com/Kurtis-Lam/autoclaude" target="_blank" rel="noopener noreferrer">AutoClaude</a></h3></div>
+              <p>Control scheduled messages to all your Claude accounts from your Android phone via a laptop agent and Chrome extension.</p>
+              <div class="proj-foot"><span class="url">github.com/Kurtis-Lam/autoclaude</span><i class="fa-solid fa-robot"></i></div>
+            </article>
+
+            <article class="card proj hoverable reveal" data-dev="2026-12-27" data-cat="apps" style="--a:#38bdf8">
+              <div class="proj-top"><span class="pill new">New · Android</span></div>
+              <div class="proj-title"><h3><a href="https://github.com/Kurtis-Lam/maconnect" target="_blank" rel="noopener noreferrer">MAConnect</a></h3></div>
+              <p>Control and wake your MacBook Pro remotely from Android over Wi-Fi, mobile data, or Tailscale with live screen viewing.</p>
+              <div class="proj-foot"><span class="url">github.com/Kurtis-Lam/maconnect</span><i class="fa-solid fa-laptop"></i></div>
+            </article>
+
+            <article class="card proj hoverable reveal" data-dev="2026-12-27" data-cat="apps" style="--a:#f472b6">
+              <div class="proj-top"><span class="pill new">New · Android</span></div>
+              <div class="proj-title"><h3><a href="https://github.com/Kurtis-Lam/folio" target="_blank" rel="noopener noreferrer">Folio</a></h3></div>
+              <p>Android photo &amp; video gallery built with Jetpack Compose, on-device ML search, photo editing, and Synology Drive sync.</p>
+              <div class="proj-foot"><span class="url">github.com/Kurtis-Lam/folio</span><i class="fa-solid fa-images"></i></div>
+            </article>
+
+            <article class="card proj hoverable reveal" data-dev="2026-12-23" data-cat="apps" style="--a:#fbbf24">
+              <div class="proj-top"><span class="pill new">New · Android</span></div>
+              <div class="proj-title"><h3><a href="https://github.com/Kurtis-Lam/joltit" target="_blank" rel="noopener noreferrer">Joltit</a></h3></div>
+              <p>AI memory assistant for Android to track events, tasks, debts, and notes using multi-provider LLMs and encrypted key storage.</p>
+              <div class="proj-foot"><span class="url">github.com/Kurtis-Lam/joltit</span><i class="fa-solid fa-bolt"></i></div>
+            </article>
+
             <article class="card proj hoverable reveal" data-dev="2026-10-20" data-cat="apps" style="--a:#7dd3fc">
               <div class="proj-top"><span class="pill new">New · Android</span></div>
               <div class="proj-title"><img src="/assets/app-logos-webp/fluxbg.webp" alt="" width="44" height="44" loading="lazy" decoding="async" onerror="this.remove()" /><h3><a href="/fluxbg" target="_blank" rel="noopener noreferrer">fluxbg</a></h3></div>
@@ -821,144 +849,32 @@
 
           </div>
 
+          <div class="xlines">
+            <p class="xlines-label mono reveal">Small tools · educational projects</p>
+            <article class="card xline hoverable reveal" style="--a:#fef08a">
+              <span class="xico"><i class="fa-solid fa-palette"></i><img src="/assets/app-logos-webp/colordle-solver.webp" alt="" width="36" height="36" loading="lazy" decoding="async" style="display:none" onload="this.style.display='block';this.previousElementSibling.style.display='none'" onerror="this.remove()" /></span>
+              <h3><a href="/colordle-solver" target="_blank" rel="noopener noreferrer">Colordle Solver</a></h3>
+              <p>Solves colordle.ryantanen.com using CIEDE2000 colour maths in CIE Lab space.</p>
+              <span class="pill">Solver</span>
+              <i class="fa-solid fa-arrow-up-right-from-square go" aria-hidden="true"></i>
+            </article>
+            <article class="card xline hoverable reveal" style="--a:#b57bff">
+              <span class="xico"><i class="fa-solid fa-bolt"></i><img src="/assets/app-logos-webp/kahoot-hack.webp" alt="" width="36" height="36" loading="lazy" decoding="async" style="display:none" onload="this.style.display='block';this.previousElementSibling.style.display='none'" onerror="this.remove()" /></span>
+              <h3><a href="/kahoot-hack" target="_blank" rel="noopener noreferrer">Kahoot Hack</a></h3>
+              <p>A Chrome extension that reads Kahoot! questions, asks an AI, and highlights or auto-clicks the answer.</p>
+              <span class="pill">Extension</span>
+              <i class="fa-solid fa-arrow-up-right-from-square go" aria-hidden="true"></i>
+            </article>
+            <article class="card xline hoverable reveal" style="--a:#e2b714">
+              <span class="xico"><i class="fa-solid fa-keyboard"></i><img src="/assets/app-logos-webp/monkeytyper.webp" alt="" width="36" height="36" loading="lazy" decoding="async" style="display:none" onload="this.style.display='block';this.previousElementSibling.style.display='none'" onerror="this.remove()" /></span>
+              <h3><a href="/monkeytyper" target="_blank" rel="noopener noreferrer">Monkeytyper</a></h3>
+              <p>Two Python scripts that type Monkeytype tests: one reads the page DOM, one uses OCR.</p>
+              <span class="pill">Automation</span>
+              <i class="fa-solid fa-arrow-up-right-from-square go" aria-hidden="true"></i>
+            </article>
+          </div>
+
           <p class="proj-more">More on my <a href="https://github.com/Kurtis-Lam" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
-        </div>
-      </section>
-
-      <!-- ===================== Story ===================== -->
-      <section class="sec" id="story">
-        <div class="wrap">
-          <div class="sec-head reveal">
-            <span class="eyebrow">04 · My story</span>
-            <h2>How I got <span class="serif grad">here</span></h2>
-            <p class="lede">Newest first. The story is still being written.</p>
-          </div>
-
-          <div class="timeline">
-            <article class="card tl now reveal">
-              <time datetime="2026-10">Oct 2026 · Now</time>
-              <h3>Open for freelance work</h3>
-              <p>I'm taking on websites, bots, extensions, apps and tools for people and teams around the world.</p>
-            </article>
-            <article class="card tl reveal">
-              <time datetime="2026-09">Sep 2026</time>
-              <h3>Built kTown</h3>
-              <p>Built <a href="https://ktown-45.web.app" target="_blank" rel="noopener noreferrer">kTown</a> (<a href="https://github.com/Kurtis-Lam/kTown" target="_blank" rel="noopener noreferrer">GitHub</a>), an IB revision app.</p>
-            </article>
-            <article class="card tl reveal">
-              <time datetime="2026-09">Sep 2026</time>
-              <h3>Official site for the Student Union</h3>
-              <p>Built the official website for GT College's 2026-2027 Student Union, Aurora: <a href="https://gtcsu-aurora.web.app/" target="_blank" rel="noopener noreferrer">gtcsu-aurora.web.app</a> (<a href="https://github.com/Kurtis-Lam/gtcsu-aurora" target="_blank" rel="noopener noreferrer">GitHub</a>).</p>
-            </article>
-            <article class="card tl reveal">
-              <time datetime="2026-03">Mar 2026</time>
-              <h3>A new Discord bot: Utilities</h3>
-              <p>Developed <a href="https://github.com/Kurtis-Lam/Utilities" target="_blank" rel="noopener noreferrer">Utilities</a>, a Discord bot dedicated to server management and a <a href="https://poketwo.net/" target="_blank" rel="noopener noreferrer">Pokétwo</a> helper.</p>
-            </article>
-            <article class="card tl reveal">
-              <time datetime="2026-01">Jan 2026</time>
-              <h3>Wind predictor</h3>
-              <p>Created a <a href="https://github.com/Kurtis-Lam/wind-predictor" target="_blank" rel="noopener noreferrer">wind predictor model</a> where the location can be selected, for the <a href="https://www.kvis.ac.th/news_detail?id=2198" target="_blank" rel="noopener noreferrer">9th KVIS-ISF</a> in February.</p>
-            </article>
-            <article class="card tl reveal">
-              <time datetime="2025-12">Dec 2025</time>
-              <h3>Started my first game</h3>
-              <p>Began developing my first game, (started out as a birthday gift):<a href="https://svt-match.web.app/" target="_blank" rel="noopener noreferrer">SVT MATCH</a> (<a href="https://github.com/Kurtis-Lam/svt-match" target="_blank" rel="noopener noreferrer">GitHub</a>).</p>
-            </article>
-            <article class="card tl reveal">
-              <time datetime="2025-05">May 2025</time>
-              <h3>ASSETE awards</h3>
-              <p>PhoenixFlare was then used for the ASSETE program by CUHK, where I earned a Level 5 award and the <a href="https://www.gtcollege.edu.hk/cuhk-assete-2024-2025/" target="_blank" rel="noopener noreferrer">Excellent School Award</a>.</p>
-            </article>
-            <article class="card tl reveal">
-              <time datetime="2025-04">Apr 2025</time>
-              <h3>Started learning AI, built PhoenixFlare</h3>
-              <p>Began learning AI, first the basics, then NNUE, and built my own chess engine, <a href="https://github.com/Kurtis-Lam/phoenixflare" target="_blank" rel="noopener noreferrer">PhoenixFlare</a>. It played at 1500+ Elo and reached 2000+ after I implemented NNUE.</p>
-            </article>
-            <article class="card tl reveal">
-              <time datetime="2024-07">Jul 2024</time>
-              <h3>My first Discord bot</h3>
-              <p>Made my first <a href="https://github.com/Kurtis-Lam/kingdom-bot" target="_blank" rel="noopener noreferrer">Discord Bot</a> for my private server.</p>
-            </article>
-            <article class="card tl reveal">
-              <time datetime="2023-03">Mar 2023</time>
-              <h3>Learnt Swift</h3>
-              <p>Joined my school's extra-curricular activity and learnt Swift programming, and created a few apps (<a href="https://github.com/Kurtis-Lam/my-swifts" target="_blank" rel="noopener noreferrer">see a few of them</a>).</p>
-            </article>
-            <article class="card tl reveal">
-              <time datetime="2022-08">Aug 2022</time>
-              <h3>Grade 6 → Grade 7: started coding</h3>
-              <p>Started coding and learnt Python from the book <em>Python for Kids: A Playful Introduction to Programming</em> by Jason R. Briggs. Coded my first bounce game.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================== Extras ===================== -->
-      <section class="sec" id="extras">
-        <div class="wrap">
-          <div class="sec-head reveal">
-            <span class="eyebrow">05 · Extras</span>
-            <h2>Little things for <span class="serif grad">fun</span></h2>
-            <p class="lede">A piano I actually play, a random color generator, a few small tools I made for fun and some hidden things. Try <kbd>Ctrl</kbd> + <kbd>K</kbd> too.</p>
-          </div>
-
-          <div class="play-grid">
-            <div class="card widget wide reveal">
-              <div class="piano-wrap">
-                <div>
-                  <h3><i class="fa-solid fa-music"></i>Play me a tune</h3>
-                  <p class="sub" style="margin:0">Two octaves. Click or tap the keys, or use your keyboard.</p>
-                </div>
-                <div style="display:flex;gap:10px;flex-wrap:wrap">
-                  <select class="song-pick" id="song-pick" aria-label="Choose a song"></select>
-                  <button class="btn btn-ghost btn-sm" id="play-song" type="button"><i class="fa-solid fa-play"></i><span>Play a song</span></button>
-                </div>
-              </div>
-              <div class="piano" id="piano" role="group" aria-label="Piano keyboard"></div>
-              <p class="piano-hint">low: Q W E R T Y U (sharps 2 3 5 6 7) · high: Z X C V B N M (sharps S D G H J) · middle C = Z or I · top C = ,</p>
-            </div>
-            <div class="card widget wide reveal">
-              <h3><i class="fa-solid fa-palette"></i>Random color generator</h3>
-              <p class="sub">Click the swatch or press the button (or Space) for a new color. Click any value to copy it.</p>
-              <div class="colorgen">
-                <div class="cg-swatch" id="cg-swatch" role="button" tabindex="0" aria-label="Generate a random color"><span id="cg-label">#000000</span></div>
-                <div class="cg-side">
-                  <div class="cg-vals">
-                    <button class="cg-val" id="cg-hex" type="button"><small>HEX</small><span></span></button>
-                    <button class="cg-val" id="cg-rgb" type="button"><small>RGB</small><span></span></button>
-                    <button class="cg-val" id="cg-hsl" type="button"><small>HSL</small><span></span></button>
-                  </div>
-                  <button class="btn btn-primary btn-sm" id="cg-new" type="button"><i class="fa-solid fa-shuffle"></i>Generate color</button>
-                  <div class="cg-hist" id="cg-hist" aria-label="Recent colors"></div>
-                </div>
-              </div>
-            </div>
-            <div class="xlines">
-              <p class="xlines-label mono reveal">Small tools · educational projects</p>
-              <article class="card xline hoverable reveal" style="--a:#fef08a">
-                <span class="xico"><i class="fa-solid fa-palette"></i><img src="/assets/app-logos-webp/colordle-solver.webp" alt="" width="36" height="36" loading="lazy" decoding="async" style="display:none" onload="this.style.display='block';this.previousElementSibling.style.display='none'" onerror="this.remove()" /></span>
-                <h3><a href="/colordle-solver" target="_blank" rel="noopener noreferrer">Colordle Solver</a></h3>
-                <p>Solves colordle.ryantanen.com using CIEDE2000 colour maths in CIE Lab space.</p>
-                <span class="pill">Solver</span>
-                <i class="fa-solid fa-arrow-up-right-from-square go" aria-hidden="true"></i>
-              </article>
-              <article class="card xline hoverable reveal" style="--a:#b57bff">
-                <span class="xico"><i class="fa-solid fa-bolt"></i><img src="/assets/app-logos-webp/kahoot-hack.webp" alt="" width="36" height="36" loading="lazy" decoding="async" style="display:none" onload="this.style.display='block';this.previousElementSibling.style.display='none'" onerror="this.remove()" /></span>
-                <h3><a href="/kahoot-hack" target="_blank" rel="noopener noreferrer">Kahoot Hack</a></h3>
-                <p>A Chrome extension that reads Kahoot! questions, asks an AI, and highlights or auto-clicks the answer.</p>
-                <span class="pill">Extension</span>
-                <i class="fa-solid fa-arrow-up-right-from-square go" aria-hidden="true"></i>
-              </article>
-              <article class="card xline hoverable reveal" style="--a:#e2b714">
-                <span class="xico"><i class="fa-solid fa-keyboard"></i><img src="/assets/app-logos-webp/monkeytyper.webp" alt="" width="36" height="36" loading="lazy" decoding="async" style="display:none" onload="this.style.display='block';this.previousElementSibling.style.display='none'" onerror="this.remove()" /></span>
-                <h3><a href="/monkeytyper" target="_blank" rel="noopener noreferrer">Monkeytyper</a></h3>
-                <p>Two Python scripts that type Monkeytype tests: one reads the page DOM, one uses OCR.</p>
-                <span class="pill">Automation</span>
-                <i class="fa-solid fa-arrow-up-right-from-square go" aria-hidden="true"></i>
-              </article>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -966,7 +882,7 @@
       <section class="sec" id="hire">
         <div class="wrap">
           <div class="sec-head reveal">
-            <span class="eyebrow">06 · Hire me</span>
+            <span class="eyebrow">04 · Hire me</span>
             <h2>Let's build <span class="serif grad">something</span></h2>
             <p class="lede">Message me on Instagram or email me with the details below. I usually reply faster on Instagram than on email.</p>
           </div>
@@ -1022,7 +938,6 @@
               <li><a href="#about">About</a></li>
               <li><a href="#services">Services</a></li>
               <li><a href="#work">Work</a></li>
-              <li><a href="#story">Story</a></li>
               <li><a href="#hire">Hire me</a></li>
             </ul>
           </div>
@@ -1053,7 +968,7 @@
     <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
       <div class="palette-input">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input id="pal-q" type="text" placeholder="Search anything: projects, skills, “wallpaper”, “piano”…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" />
+        <input id="pal-q" type="text" placeholder="Search anything: projects, skills, “wallpaper”, “python”…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" />
         <kbd>esc</kbd>
       </div>
       <ul id="pal-list" role="listbox" aria-label="Commands"></ul>
@@ -1413,96 +1328,6 @@
       });
     })();
 
-    /* ---------- Piano (Web Audio, created on first key press) ---------- */
-    (function () {
-      var NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-      /* lower octave (C3-B3) = Q row, upper octave (C4-B4) = Z row. Both rows follow the real piano layout:
-         the gap between E and F (R) has no sharp, so U is B and I is the next C. I and Z are both middle C. */
-      var WHITE_KEYS = ['qwertyu', 'zxcvbnm'];
-      var BLACK_KEYS = [{ 'C#': '2', 'D#': '3', 'F#': '5', 'G#': '6', 'A#': '7' }, { 'C#': 's', 'D#': 'd', 'F#': 'g', 'G#': 'h', 'A#': 'j' }];
-      var TOTAL_WHITE = 15, WW = 100 / TOTAL_WHITE, BW = 3.8;
-      function hz(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
-      var KEYS = [], wi = 0, oct, i, nm, nat;
-      for (oct = 0; oct < 2; oct++) {
-        nat = 0;
-        for (i = 0; i < 12; i++) {
-          nm = NAMES[i];
-          if (nm.length === 1) {
-            var ks = [WHITE_KEYS[oct].charAt(nat++)];
-            if (oct === 1 && nm === 'C') ks.push('i');
-            KEYS.push({ n: nm + (3 + oct), f: hz(48 + oct * 12 + i), k: ks, w: wi++ });
-          } else { KEYS.push({ n: nm + (3 + oct), f: hz(48 + oct * 12 + i), k: [BLACK_KEYS[oct][nm]], b: wi }); }
-        }
-      }
-      KEYS.push({ n: 'C5', f: hz(72), k: [','], w: wi++ });
-      var byName = {}, byKey = {}, piano = $('#piano'), ctx = null;
-      KEYS.forEach(function (k) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 'pk ' + (k.b ? 'b' : 'w'); b.setAttribute('aria-label', k.n);
-        b.innerHTML = '<span>' + k.k.join('/').toUpperCase() + '</span>';
-        if (k.b) { b.style.left = 'calc(' + (k.b * WW) + '% - ' + (BW / 2) + '%)'; } else { b.style.left = 'calc(' + (k.w * WW) + '% + 1.5px)'; }
-        k.el = b; byName[k.n] = k; k.k.forEach(function (c) { byKey[c] = k; }); piano.appendChild(b);
-        b.addEventListener('pointerdown', function (e) { e.preventDefault(); press(k); });
-      });
-      function audio() {
-        if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = new AC(); }
-        if (ctx.state === 'suspended') ctx.resume();
-        return ctx;
-      }
-      function press(k, len) {
-        var c = audio(); if (!c) return;
-        var t = c.currentTime, g = c.createGain(), o1 = c.createOscillator(), o2 = c.createOscillator(), d = len || 1.3;
-        o1.type = 'triangle'; o1.frequency.value = k.f; o2.type = 'sine'; o2.frequency.value = k.f * 2;
-        var g2 = c.createGain(); g2.gain.value = 0.25;
-        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.32, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-        o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(c.destination);
-        o1.start(t); o2.start(t); o1.stop(t + d + 0.05); o2.stop(t + d + 0.05);
-        k.el.classList.add('on'); setTimeout(function () { k.el.classList.remove('on'); }, 160);
-      }
-      addEventListener('keydown', function (e) {
-        if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-        var t = e.target, tag = t && t.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
-        if (!$('#palette').hidden) return;
-        var k = byKey[e.key.toLowerCase()];
-        if (k && pianoInView()) press(k);
-      });
-      function pianoInView() { var r = piano.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
-
-      var SONGS = [
-        { name: 'Twinkle Twinkle', beat: 430, notes: 'C4 C4 G4 G4 A4 A4 G4*2 F4 F4 E4 E4 D4 D4 C4*2 G4 G4 F4 F4 E4 E4 D4*2 G4 G4 F4 F4 E4 E4 D4*2 C4 C4 G4 G4 A4 A4 G4*2 F4 F4 E4 E4 D4 D4 C4*2' },
-        { name: 'Ode to Joy', beat: 420, notes: 'E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4*1.5 D4*0.5 D4*2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4*1.5 C4*0.5 C4*2' },
-        { name: 'Mary Had a Little Lamb', beat: 400, notes: 'E4 D4 C4 D4 E4 E4 E4*2 D4 D4 D4*2 E4 G4 G4*2 E4 D4 C4 D4 E4 E4 E4 E4 D4 D4 E4 D4 C4*2' },
-        { name: 'Happy Birthday', beat: 480, notes: 'C4*0.75 C4*0.25 D4 C4 F4 E4*2 C4*0.75 C4*0.25 D4 C4 G4 F4*2 C4*0.75 C4*0.25 C5 A4 F4 E4 D4*2 A#4*0.75 A#4*0.25 A4 F4 G4 F4*2' },
-        { name: 'Jingle Bells', beat: 360, notes: 'E4 E4 E4*2 E4 E4 E4*2 E4 G4 C4*1.5 D4*0.5 E4*4 F4 F4 F4*1.5 F4*0.5 F4 E4 E4 E4*0.5 E4*0.5 E4 D4 D4 E4 D4*2 G4*2' },
-        { name: 'Frère Jacques', beat: 420, notes: 'C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4*2 E4 F4 G4*2 G4*0.5 A4*0.5 G4*0.5 F4*0.5 E4 C4 G4*0.5 A4*0.5 G4*0.5 F4*0.5 E4 C4 C4 G4 C4*2 C4 G4 C4*2' },
-        { name: 'London Bridge', beat: 400, notes: 'G4*1.5 A4*0.5 G4 F4 E4 F4 G4*2 D4 E4 F4*2 E4 F4 G4*2 G4*1.5 A4*0.5 G4 F4 E4 F4 G4*2 D4 G4 E4 C4*2' },
-        { name: 'Row, Row, Row Your Boat', beat: 440, notes: 'C4 C4 C4*0.75 D4*0.25 E4 E4*0.75 D4*0.25 E4*0.75 F4*0.25 G4*2 C5*0.34 C5*0.33 C5*0.33 G4*0.34 G4*0.33 G4*0.33 E4*0.34 E4*0.33 E4*0.33 C4*0.34 C4*0.33 C4*0.33 G4*0.75 F4*0.25 E4*0.75 D4*0.25 C4*2' }
-      ];
-      var pick = $('#song-pick'), playing = false, songTimers = [], lastSong = -1;
-      var o = document.createElement('option'); o.value = 'random'; o.textContent = 'Random song'; pick.appendChild(o);
-      SONGS.forEach(function (sg, i) { var op = document.createElement('option'); op.value = i; op.textContent = sg.name; pick.appendChild(op); });
-      var btn = $('#play-song');
-      function stopSong() { songTimers.forEach(clearTimeout); songTimers = []; playing = false; btn.querySelector('i').className = 'fa-solid fa-play'; btn.querySelector('span').textContent = 'Play a song'; }
-      btn.addEventListener('click', function () {
-        if (playing) return stopSong();
-        var idx;
-        if (pick.value === 'random') { do { idx = Math.floor(Math.random() * SONGS.length); } while (idx === lastSong && SONGS.length > 1); }
-        else idx = +pick.value;
-        lastSong = idx;
-        var sg = SONGS[idx];
-        playing = true; btn.querySelector('i').className = 'fa-solid fa-stop'; btn.querySelector('span').textContent = 'Stop · ' + sg.name;
-        var at = 0;
-        sg.notes.split(' ').forEach(function (n) {
-          var p = n.split('*'), len = p[1] ? +p[1] : 1, key = byName[p[0]];
-          if (key) songTimers.push(setTimeout(function () { press(key, Math.max(0.5, 1.2 * len)); }, at));
-          at += sg.beat * len;
-        });
-        songTimers.push(setTimeout(stopSong, at + 400));
-      });
-      window.__klPlayChord = function () { ['C4', 'E4', 'G4'].forEach(function (n, i) { setTimeout(function () { press(byName[n], 1.6); }, i * 90); }); };
-    })();
-
     /* ---------- Hire buttons ---------- */
     $$('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { copyText(b.getAttribute('data-copy'), 'Email copied'); }); });
 
@@ -1535,23 +1360,25 @@
       o.fw = fw;
       IDX.push(o);
     }
-    var contacts = $$('#hire .contact-card'), widgets = $$('#extras .widget');
-    var pianoCard = widgets[0], colorCard = widgets[1], emailCard = contacts[1];
+    var contacts = $$('#hire .contact-card');
+    var emailCard = contacts[1];
 
     // sections
     add({ g: 'Go to', i: 'fa-house', t: 'Home', h: 'top', k: 'start landing hero intro welcome greeting', el: $('#home h1') });
     add({ g: 'Go to', i: 'fa-user', t: 'About me', k: 'bio age born facts skills stack tools hobbies languages hong kong student', el: $('#about .sec-head') });
     add({ g: 'Go to', i: 'fa-briefcase', t: 'Services', k: 'freelance offer web discord bot extension android cli security check pricing', el: $('#services .sec-head') });
     add({ g: 'Go to', i: 'fa-folder-open', t: 'Work', k: 'projects portfolio apps tools made built', el: $('#work .sec-head') });
-    add({ g: 'Go to', i: 'fa-timeline', t: 'My story', k: 'timeline history journey experience', el: $('#story .sec-head') });
-    add({ g: 'Go to', i: 'fa-music', t: 'Extras & piano', k: 'fun play keyboard color generator random little things tools', el: $('#extras .sec-head') });
     // hire
     add({ g: 'Hire me', i: 'fa-paper-plane', t: 'Hire me', h: 'message', k: 'contact freelance order quote budget commission work with', el: $('#hire .sec-head') });
     add({ g: 'Hire me', i: 'fa-copy', t: 'Copy my email address', h: EMAIL, k: 'gmail contact clipboard', el: emailCard, act: function () { copyText(EMAIL, 'Email copied'); } });
     add({ g: 'Hire me', i: 'fa-envelope', t: 'Email me', h: EMAIL, k: 'gmail contact mail', el: emailCard, url: 'mailto:' + EMAIL });
 
-    // projects (Work) and small tools (Extras)
+    // projects (Work) and small tools
     var PROJ_EXTRA = {
+      'autoclaude': 'auto claude scheduled messages android laptop agent chrome extension ai',
+      'maconnect': 'mac connect macbook pro remote control wake android wifi tailscale screen',
+      'folio': 'android photo video gallery jetpack compose synology drive sync ml search editor',
+      'joltit': 'ai memory assistant android events tasks debts notes llm encrypted keystore',
       'fluxbg': 'flux bg background backgrounds wallpaper wallpapers huawei harmonyos emui android phone live wallpaper video image crop trim timeline lock screen home screen apk kotlin app',
       'kurt': 'terminal cli command line coding assistant ollama llm ai local open-source models hugging face python agent tool',
       'ktown': 'k town ib study revision notes citation maker productivity school diploma app',
@@ -1562,10 +1389,10 @@
       'kahoot hack': 'kahoot chrome extension quiz ai openrouter answer auto click educational tool',
       'monkeytyper': 'monkeytype typing bot python selenium opencv ocr tesseract pyautogui script automation educational wpm tool'
     };
-    var PROJ_ICON = { 'fluxbg': 'svg:huawei', 'kurt': 'fa-terminal', 'ktown': 'fa-book-open', 'svt match': 'fa-gamepad', 'gteyc 2627 su': 'fa-graduation-cap', 'dropspot': 'fa-arrow-right-arrow-left', 'colordle solver': 'fa-palette', 'kahoot hack': 'fa-bolt', 'monkeytyper': 'fa-keyboard' };
+    var PROJ_ICON = { 'autoclaude': 'fa-robot', 'maconnect': 'fa-laptop', 'folio': 'fa-images', 'joltit': 'fa-bolt', 'fluxbg': 'svg:huawei', 'kurt': 'fa-terminal', 'ktown': 'fa-book-open', 'svt match': 'fa-gamepad', 'gteyc 2627 su': 'fa-graduation-cap', 'dropspot': 'fa-arrow-right-arrow-left', 'colordle solver': 'fa-palette', 'kahoot hack': 'fa-bolt', 'monkeytyper': 'fa-keyboard' };
     $$('#proj-grid .proj, .xline').forEach(function (c) {
       var name = clean(c.querySelector('h3').textContent), key = name.toLowerCase(), a = c.querySelector('h3 a');
-      add({ g: c.classList.contains('xline') ? 'Extras' : 'Projects', i: PROJ_ICON[key] || 'fa-folder-open', t: name, h: clean(c.querySelector('.pill').textContent), d: c.querySelector('p').textContent, k: PROJ_EXTRA[key] || '', el: c, url: a.getAttribute('href') });
+      add({ g: c.classList.contains('xline') ? 'Small tools' : 'Projects', i: PROJ_ICON[key] || 'fa-folder-open', t: name, h: clean(c.querySelector('.pill').textContent), d: c.querySelector('p').textContent, k: PROJ_EXTRA[key] || '', el: c, url: a.getAttribute('href') });
     });
 
     // links
@@ -1575,7 +1402,6 @@
     add({ g: 'Links', i: 'fa-keyboard', t: 'Monkeytype profile', h: 'kurtislam', k: 'typing wpm speed typer', el: socials[2], url: 'https://monkeytype.com/profile/kurtislam' });
 
     // fun
-    add({ g: 'Fun', i: 'fa-music', t: 'Play a chord', k: 'piano sound music', el: pianoCard, act: function () { setTimeout(function () { if (window.__klPlayChord) window.__klPlayChord(); }, 700); } });
     add({ g: 'Fun', i: 'fa-star', t: 'Shower me with stars', k: 'easter egg confetti sparkle secret', act: function () { sparkle(); } });
     add({ g: 'Fun', i: 'fa-arrow-up', t: 'Back to top', k: 'scroll up', act: function () { scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); } });
 
@@ -1589,9 +1415,6 @@
     $$('.tools .tag').forEach(function (t) { var n = clean(t.textContent); add({ g: 'Skills', i: t.querySelector('i').className, t: n, h: 'Tech I use', k: 'skills stack tools technology built with ' + (TAGK[n.toLowerCase()] || ''), el: t, sub: 1 }); });
     $$('#services .svc').forEach(function (c) { add({ g: 'Services', i: c.querySelector('.ico i').className, t: clean(c.querySelector('h3').textContent), h: 'Service', d: c.querySelector('p').textContent, k: 'service offer hire freelance', el: c, sub: 1 }); });
     add({ g: 'Services', i: 'fa-circle-info', t: 'What I’m not taking on', h: 'Services', k: 'llm fine-tuning pretraining gpu compute funding broke limits', el: $('.notice'), d: $('.notice p').textContent, sub: 1 });
-    $$('.timeline .tl').forEach(function (c) { add({ g: 'Story', i: 'fa-timeline', t: clean(c.querySelector('h3').textContent), h: clean(c.querySelector('time').textContent), d: c.querySelector('p').textContent, k: 'story timeline history', el: c, sub: 1 }); });
-    add({ g: 'Extras', i: 'fa-music', t: 'Piano', h: 'Play me a tune', k: 'keyboard music songs keys play twinkle twinkle, ode to joy, mary had a little lamb, happy birthday, jingle bells, frère jacques, london bridge, row row row your boat', el: pianoCard, sub: 1 });
-    add({ g: 'Extras', i: 'fa-palette', t: 'Random color generator', h: 'Extras', k: 'colour hex rgb hsl swatch picker palette copy', el: colorCard, sub: 1 });
     add({ g: 'Hire me', i: 'fa-brands fa-instagram', t: 'Instagram DM', h: '@kurtis_1022', k: 'fastest reply message dm contact social', el: contacts[0], url: 'https://www.instagram.com/kurtis_1022/', sub: 1 });
     $$('#hire .avail li, #hire .include li').forEach(function (li) { add({ g: 'Hire me', i: 'fa-circle-check', t: clean(li.querySelector('strong').textContent), h: 'Hire details', d: li.textContent, k: 'hire details brief what to include availability', el: li, sub: 1 }); });
     add({ g: 'Status', i: 'fa-location-dot', t: 'Status & location', h: 'Footer', k: 'available for work hong kong utc time', el: $('.foot-grid > div:last-child'), sub: 1 });
@@ -1672,7 +1495,7 @@
       palCount.textContent = palToks.length ? palItems.length + (palItems.length === 1 ? ' result' : ' results') : '';
       if (!palItems.length) {
         var em = document.createElement('li'); em.className = 'pal-empty'; em.setAttribute('role', 'presentation');
-        em.textContent = 'No match for “' + palQ.value.trim() + '”. Try “wallpaper”, “piano”, “python” or “hire”.';
+        em.textContent = 'No match for “' + palQ.value.trim() + '”. Try “wallpaper”, “android”, “python” or “hire”.';
         palList.appendChild(em); palQ.removeAttribute('aria-activedescendant'); return;
       }
       palItems.forEach(function (c, idx) {
@@ -1807,56 +1630,6 @@
       kp = (k === KONAMI[kp]) ? kp + 1 : (k === KONAMI[0] ? 1 : 0);
       if (kp === KONAMI.length) { kp = 0; sparkle(); }
     });
-
-    /* ---------- Random color generator ---------- */
-    (function () {
-      var sw = $('#cg-swatch'), lab = $('#cg-label'), hist = $('#cg-hist'), hexB = $('#cg-hex'), rgbB = $('#cg-rgb'), hslB = $('#cg-hsl');
-      var recent = [], cur = null;
-      function toHex(n) { return ('0' + n.toString(16)).slice(-2); }
-      function toHsl(r, g, b) {
-        r /= 255; g /= 255; b /= 255;
-        var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, s = 0, d = mx - mn;
-        if (d) {
-          s = d / (1 - Math.abs(2 * l - 1));
-          if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4;
-          h = Math.round(h * 60); if (h < 0) h += 360;
-        }
-        return [h, Math.round(s * 100), Math.round(l * 100)];
-      }
-      function show(c) {
-        cur = c;
-        var hex = ('#' + toHex(c[0]) + toHex(c[1]) + toHex(c[2])).toUpperCase();
-        var hsl = toHsl(c[0], c[1], c[2]);
-        var rgb = 'rgb(' + c[0] + ', ' + c[1] + ', ' + c[2] + ')';
-        var hs = 'hsl(' + hsl[0] + ', ' + hsl[1] + '%, ' + hsl[2] + '%)';
-        sw.style.backgroundColor = hex;
-        var lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
-        sw.style.color = lum > 0.6 ? '#0b0f1c' : '#ffffff';
-        lab.textContent = hex;
-        hexB.lastElementChild.textContent = hex; rgbB.lastElementChild.textContent = rgb; hslB.lastElementChild.textContent = hs;
-        hexB.dataset.v = hex; rgbB.dataset.v = rgb; hslB.dataset.v = hs;
-      }
-      function renderHist() {
-        hist.innerHTML = '';
-        recent.forEach(function (c) {
-          var b = document.createElement('button');
-          b.type = 'button';
-          var hx = '#' + toHex(c[0]) + toHex(c[1]) + toHex(c[2]);
-          b.style.backgroundColor = hx; b.title = hx.toUpperCase(); b.setAttribute('aria-label', 'Use ' + hx.toUpperCase());
-          b.addEventListener('click', function () { show(c); });
-          hist.appendChild(b);
-        });
-      }
-      function gen() {
-        if (cur) { recent.unshift(cur); recent = recent.slice(0, 10); renderHist(); }
-        show([Math.floor(Math.random() * 256), Math.floor(Math.random() * 256), Math.floor(Math.random() * 256)]);
-      }
-      sw.addEventListener('click', gen);
-      sw.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); gen(); } });
-      $('#cg-new').addEventListener('click', gen);
-      [hexB, rgbB, hslB].forEach(function (b) { b.addEventListener('click', function () { copyText(b.dataset.v, 'Copied ' + b.dataset.v); }); });
-      show([Math.floor(Math.random() * 256), Math.floor(Math.random() * 256), Math.floor(Math.random() * 256)]);
-    })();
 
     applyMotion();
   })();
