@@ -32,6 +32,8 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" /></noscript>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
+  <link rel="stylesheet" href="/assets/liquid-glass.css" />
+  <script src="/assets/liquid-glass.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -134,7 +136,7 @@
     @keyframes pulse { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(3.2); opacity: 0; } }
 
     .card {
-      position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+      position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
       transition: transform .25s ease, border-color .25s ease;
     }
     .card.hoverable:hover { transform: translateY(-4px); border-color: var(--a, var(--cyan)); }
@@ -274,7 +276,7 @@
     .proj-title { display: flex; align-items: center; gap: 12px; }
     .proj-title img { width: 44px; height: 44px; border-radius: 11px; object-fit: cover; flex: none; background: rgba(255, 255, 255, .05); }
     .proj-title h3 { font-size: 1.28rem; letter-spacing: -.01em; }
-    .proj-title h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r); }
+    .proj-title h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 24px; }
     .proj p { color: var(--muted); font-size: .96rem; flex: 1; }
     .proj-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: .8rem; color: var(--a); }
     .proj-foot .url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -490,7 +492,7 @@
       .sec-head { margin-bottom: 22px; }
       .sec-head h2 { font-size: 1.85rem; margin: 8px 0 10px; }
       .lede { font-size: 1rem; }
-      .card { border-radius: 16px; }
+      .card { border-radius: 20px; }
 
       .hero { padding: 26px 0 8px; }
       .hero-grid { align-items: center; gap: 20px; text-align: center; }
