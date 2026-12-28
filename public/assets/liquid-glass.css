@@ -1,0 +1,356 @@
+/* =========================================================================
+   Apple Liquid Glass design system (shared across kurtis-lam.web.app)
+   Translucent frosted surfaces, directional specular rim highlights,
+   soft multi-layer depth, and cursor-reactive light refraction sheen.
+   ========================================================================= */
+
+:root {
+  --lg-bg: rgba(16, 22, 38, 0.42);
+  --lg-bg-strong: rgba(14, 19, 34, 0.62);
+  --lg-bg-bar: rgba(10, 14, 26, 0.46);
+  --lg-bg-pill: rgba(255, 255, 255, 0.065);
+  --lg-bg-pill-hover: rgba(255, 255, 255, 0.12);
+  --lg-border: rgba(255, 255, 255, 0.16);
+  --lg-border-strong: rgba(255, 255, 255, 0.28);
+  --lg-blur: blur(26px) saturate(190%) brightness(1.06);
+  --lg-blur-sm: blur(18px) saturate(180%) brightness(1.05);
+  --lg-radius: 24px;
+  --lg-radius-sm: 16px;
+  --lg-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.06),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.14),
+    inset -1px 0 0 0 rgba(255, 255, 255, 0.06),
+    0 20px 52px rgba(0, 0, 0, 0.42),
+    0 2px 10px rgba(0, 0, 0, 0.26);
+  --lg-shadow-hover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.09),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.22),
+    inset -1px 0 0 0 rgba(255, 255, 255, 0.09),
+    0 26px 64px rgba(0, 0, 0, 0.5),
+    0 4px 16px rgba(0, 0, 0, 0.3);
+  --lg-shadow-sm:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.28);
+  --lg-sheen:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.03) 36%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+  --lg-glint:
+    radial-gradient(
+      420px circle at var(--lg-x, 18%) var(--lg-y, 0%),
+      rgba(255, 255, 255, 0.13),
+      rgba(103, 232, 249, 0.04) 36%,
+      transparent 68%
+    );
+}
+
+/* Primary Liquid Glass card surface (reuses existing .card and .glass-card hooks) */
+.lg-card,
+.card,
+.glass-card {
+  background-color: var(--lg-bg) !important;
+  background-image: var(--lg-sheen) !important;
+  border: 1px solid var(--lg-border) !important;
+  box-shadow: var(--lg-shadow) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  backdrop-filter: var(--lg-blur) !important;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.32s ease,
+    background-color 0.28s ease;
+}
+
+.lg-card[data-lg-active="1"],
+.card[data-lg-active="1"],
+.glass-card[data-lg-active="1"] {
+  background-image: var(--lg-glint), var(--lg-sheen) !important;
+}
+
+.card.hoverable:hover,
+.lg-card.hoverable:hover,
+.glass-card.hoverable:hover,
+.glass-card.glow-cyan:hover {
+  background-color: rgba(22, 30, 50, 0.5) !important;
+  border-color: color-mix(in srgb, var(--a, rgba(165, 243, 252, 0.9)) 58%, rgba(255, 255, 255, 0.36)) !important;
+  box-shadow:
+    var(--lg-shadow-hover),
+    0 0 0 1px color-mix(in srgb, var(--a, rgba(103, 232, 249, 0.6)) 24%, transparent),
+    0 12px 36px color-mix(in srgb, var(--a, rgba(56, 189, 248, 0.4)) 18%, transparent) !important;
+}
+
+/* Concentric card radii */
+.card {
+  border-radius: var(--lg-radius);
+}
+.xline {
+  border-radius: 18px !important;
+}
+.xline h3 a::after {
+  border-radius: 18px !important;
+}
+.notice {
+  border-style: solid !important;
+  border-color: rgba(251, 191, 36, 0.32) !important;
+  background-color: rgba(34, 26, 16, 0.38) !important;
+}
+
+/* Sticky Liquid Glass top bars */
+.site-header,
+.topbar {
+  background: var(--lg-bg-bar) !important;
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  ) !important;
+  border-bottom: 1px solid var(--lg-border) !important;
+  box-shadow:
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.32) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  backdrop-filter: var(--lg-blur) !important;
+}
+
+/* Liquid Glass pills, chips, buttons, tags, social icons */
+.chip,
+.filter,
+.sort-btn,
+.tag,
+.social,
+.kbd-btn,
+.btn-ghost,
+.icon-btn,
+.menu-btn,
+.nav-btn,
+.preset,
+.copy-btn,
+.share button,
+.foot-bottom button {
+  background-color: var(--lg-bg-pill) !important;
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  ) !important;
+  border: 1px solid var(--lg-border) !important;
+  box-shadow: var(--lg-shadow-sm) !important;
+  -webkit-backdrop-filter: var(--lg-blur-sm) !important;
+  backdrop-filter: var(--lg-blur-sm) !important;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.22s ease,
+    color 0.2s ease;
+}
+
+.chip:hover,
+.filter:hover,
+.sort-btn:hover,
+.tag:hover,
+.social:hover,
+.kbd-btn:hover,
+.btn-ghost:hover,
+.icon-btn:hover,
+.menu-btn:hover,
+.nav-btn:hover,
+.preset:hover,
+.copy-btn:hover,
+.share button:hover,
+.foot-bottom button:hover {
+  background-color: var(--lg-bg-pill-hover) !important;
+  border-color: var(--lg-border-strong) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+    0 10px 28px rgba(0, 0, 0, 0.34) !important;
+}
+
+.btn-primary {
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.14),
+    0 10px 28px rgba(34, 211, 238, 0.26) !important;
+}
+.btn-primary:hover {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.12),
+    0 14px 36px rgba(34, 211, 238, 0.36) !important;
+}
+
+/* Active filter / sort / preset states keep Liquid Glass specular rim */
+.filter[aria-pressed="true"] {
+  background-image: linear-gradient(135deg, rgba(34, 211, 238, 0.92), rgba(129, 140, 248, 0.92)) !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  color: #04101c !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6),
+    0 8px 24px rgba(34, 211, 238, 0.26) !important;
+}
+
+.sort-btn[aria-pressed="true"],
+.preset[aria-pressed="true"] {
+  background-color: rgba(103, 232, 249, 0.16) !important;
+  border-color: rgba(103, 232, 249, 0.55) !important;
+  color: #a5f3fc !important;
+}
+
+/* Nav active pill */
+.nav a:hover,
+.nav a.active {
+  background: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+.nav a {
+  border-radius: 999px;
+}
+
+/* Inner glass wells (time zone boxes, code blocks, inputs, share codes) */
+.tz > div,
+.input-wrap,
+.share code,
+.ic,
+.code,
+.palette-input {
+  background-color: rgba(8, 12, 24, 0.42) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.04) !important;
+  -webkit-backdrop-filter: var(--lg-blur-sm) !important;
+  backdrop-filter: var(--lg-blur-sm) !important;
+}
+.tz > div {
+  border-radius: 16px !important;
+}
+.code {
+  border-radius: 16px !important;
+}
+
+/* Command palette & floating controls */
+.palette-box {
+  background-color: rgba(14, 19, 34, 0.68) !important;
+  background-image: var(--lg-sheen) !important;
+  border: 1px solid var(--lg-border-strong) !important;
+  border-radius: 26px !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.06),
+    0 36px 96px rgba(0, 0, 0, 0.65) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(200%) brightness(1.06) !important;
+  backdrop-filter: blur(34px) saturate(200%) brightness(1.06) !important;
+}
+
+.to-top,
+.toast {
+  background-color: rgba(16, 22, 38, 0.56) !important;
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  ) !important;
+  border: 1px solid var(--lg-border-strong) !important;
+  box-shadow: var(--lg-shadow-sm) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  backdrop-filter: var(--lg-blur) !important;
+}
+
+/* Hero photo cards get crisp liquid glass rim */
+.photos img {
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
+    0 22px 54px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Liquid Glass footer */
+footer.lg-footer,
+#page > footer,
+body > footer {
+  background-color: rgba(10, 14, 26, 0.42) !important;
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  ) !important;
+  border-top: 1px solid var(--lg-border) !important;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12) !important;
+  -webkit-backdrop-filter: var(--lg-blur) !important;
+  backdrop-filter: var(--lg-blur) !important;
+}
+
+/* Notice/alert banners on fund-me */
+.banner {
+  -webkit-backdrop-filter: var(--lg-blur-sm);
+  backdrop-filter: var(--lg-blur-sm);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+/* Mobile dropdown nav becomes a floating Liquid Glass sheet */
+@media (max-width: 960px) {
+  .nav {
+    background-color: rgba(14, 19, 34, 0.72) !important;
+    background-image: var(--lg-sheen) !important;
+    border: 1px solid var(--lg-border-strong) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--lg-shadow-hover) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(200%) brightness(1.06) !important;
+    backdrop-filter: blur(30px) saturate(200%) brightness(1.06) !important;
+  }
+  .nav a,
+  .nav a:hover,
+  .nav a.active {
+    border-radius: 14px;
+  }
+}
+
+/* Slight radius refinement on smaller phones */
+@media (max-width: 640px) {
+  .card {
+    border-radius: 20px;
+  }
+}
+
+/* Respect calm mode and reduced motion */
+html.calm .card,
+html.calm .glass-card,
+html.calm .site-header,
+html.calm .topbar,
+html.calm .chip,
+html.calm .filter,
+html.calm .sort-btn,
+html.calm .tag,
+html.calm .social,
+html.calm .kbd-btn,
+html.calm .btn-ghost,
+html.calm .palette-box,
+html.calm .to-top,
+html.calm .toast {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-card,
+  .card,
+  .glass-card,
+  .chip,
+  .filter,
+  .sort-btn,
+  .tag,
+  .social,
+  .kbd-btn,
+  .btn-ghost {
+    transition: none !important;
+  }
+}
