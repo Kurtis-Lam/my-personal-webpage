@@ -2,7 +2,6 @@
 .firebaserc
 node_modules/
 
-public/assets/me/
 *txt*
 *zip*
 .DS_Store
