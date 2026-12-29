@@ -835,7 +835,7 @@
       g.drawImage(bg, 0, M, W, H - 2 * M);
       for (const L of nebLayers) {
         const dx = Math.sin(t * L.fx + L.px) * L.ax - par.x * L.par;
-        const dy = Math.cos(t * L.fy + L.py) * L.ay - par.y * L.par;
+        const dy = Math.cos(t * L.fy + L.py) * L.ay - par.y * L.par - (smoothScroll - 0.5) * L.par * 2.2;
         const r = Math.sin(t * L.fr + L.px * 2) * L.rot;
         const sc = 1 + Math.sin(t * L.fs + L.py) * 0.03;
         const o = Math.min(1, L.op * (1 + L.pulse * Math.sin(t * L.fo + L.px)));
@@ -916,8 +916,9 @@
       fx.globalAlpha = k; const sg = glowRects[0][1]; fx.drawImage(atlas, sg.x, sg.y, sg.s, sg.s, shoot.x - 9, shoot.y - 9, 18, 18);
     }
 
-    // Gentle pointer parallax for the nebula
+    // Gentle pointer parallax + scroll depth parallax for the nebula
     const par = { x: 0, y: 0 };
+    let scrollDepth = 0, smoothScroll = 0;
 
     function buildHalo() {
       haloStars = [];
@@ -1236,6 +1237,7 @@
       drawShoot(t, dt);
       par.x += ((ptr.active ? ptr.x / width - 0.5 : 0) - par.x) * 0.04;
       par.y += ((ptr.active ? ptr.y / height - 0.5 : 0) - par.y) * 0.04;
+      smoothScroll += (scrollDepth - smoothScroll) * 0.06;
       if (!STATIC_MODE && t - lastNeb >= (t < busyUntil ? BUSY_NEB_MS : NEB_MS)) { lastNeb = t; updateNebula(t); }
       if (ctx) ctx.globalAlpha = 1;
 
@@ -1268,7 +1270,42 @@
       if (!d || typeof d !== 'object') return;
       if (d.type === 'scroll') {
         lastScrollTime = performance.now();
+        if (typeof d.p === 'number' && isFinite(d.p)) scrollDepth = Math.max(0, Math.min(1, d.p));
         if (!isScrolling) { isScrolling = true; rootEl.classList.add('is-scrolling'); }
+      } else if (d.type === 'pointer') {
+        if (modalOpen) return;
+        if (d.active === false) {
+          ptr.active = false;
+          ptr.x = ptr.y = ptr.lastX = ptr.lastY = -9999;
+          ptr.dx = ptr.dy = 0;
+        } else if (typeof d.x === 'number' && typeof d.y === 'number') {
+          if (ptr.lastX > -9000) {
+            ptr.dx += d.x - ptr.lastX;
+            ptr.dy += d.y - ptr.lastY;
+          }
+          ptr.x = ptr.lastX = d.x;
+          ptr.y = ptr.lastY = d.y;
+          ptr.active = true;
+          lastRealMove = performance.now();
+        }
+      } else if (d.type === 'burst' && typeof d.x === 'number' && typeof d.y === 'number') {
+        if (prefersReducedMotion || !motionOn) return;
+        const bx = d.x, by = d.y, R = 190;
+        for (const list of [ambientStars, letterStars, haloStars]) {
+          for (let i = 0; i < list.length; i++) {
+            const p = list[i], dx = p.x - bx, dy = p.y - by, d2 = dx * dx + dy * dy;
+            if (d2 < R * R && d2 > 0.01) {
+              const dist = Math.sqrt(d2), k = 1 - dist / R;
+              p.vx += (dx / dist) * k * k * 5.2 * p.resp;
+              p.vy += (dy / dist) * k * k * 5.2 * p.resp;
+            }
+          }
+        }
+      } else if (d.type === 'stargaze') {
+        if (textBtn) textBtn.style.display = d.on ? '' : 'none';
+        if (!d.on && modalOpen) closeModal();
+      } else if (d.type === 'resize') {
+        scheduleCheck();
       } else if (d.type === 'motion') {
         setMotion(!!d.on);
       } else if (d.type === 'busy') {
@@ -1278,6 +1315,7 @@
 
     // ---------- Text entry UI ----------
     const textBtn = document.getElementById('text-btn');
+    if (window.parent !== window && textBtn) textBtn.style.display = 'none';
     const textModal = document.getElementById('text-modal');
     const textInput = document.getElementById('text-input');
     const textApply = document.getElementById('text-apply');
