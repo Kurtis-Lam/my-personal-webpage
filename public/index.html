@@ -1466,7 +1466,8 @@
       gap: 24px;
       align-items: stretch;
     }
-    .hire-info { display: flex; flex-direction: column; gap: 14px; }
+    .hire-grid > * { min-width: 0; }
+    .hire-info { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
     .contact-card {
       padding: 18px 20px;
@@ -1474,6 +1475,7 @@
       display: flex;
       gap: 15px;
       align-items: center;
+      min-width: 0;
       background: var(--glass-well);
       border: 1px solid var(--rim);
       transition: border-color 0.24s ease, transform 0.24s var(--ease), background 0.24s ease;
@@ -1922,6 +1924,7 @@
     }
 
     @media (max-width: 1140px) {
+      .brand { padding-right: 3px; }
       .brand-name { display: none; }
     }
 
@@ -1947,8 +1950,8 @@
       .proj, .proj-grid.exhibition .proj:nth-child(-n+4) { grid-column: span 6; }
       .xlines { grid-template-columns: 1fr; }
 
-      .hire-grid { grid-template-columns: 1fr; }
-      .foot-grid { grid-template-columns: 1fr 1fr; }
+      .hire-grid { grid-template-columns: minmax(0, 1fr); }
+      .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
       .foot-grid > :first-child { grid-column: 1 / -1; }
     }
 
@@ -1965,11 +1968,11 @@
         gap: 3px;
         padding: 10px;
         border-radius: 22px;
-        background: rgba(10, 14, 28, 0.9);
+        background: rgba(8, 12, 24, 0.96);
         border: 1px solid var(--rim-strong);
-        box-shadow: 0 26px 64px rgba(0, 0, 0, 0.68);
-        -webkit-backdrop-filter: blur(30px) saturate(200%);
-        backdrop-filter: blur(30px) saturate(200%);
+        box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82);
+        -webkit-backdrop-filter: blur(34px) saturate(200%);
+        backdrop-filter: blur(34px) saturate(200%);
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
@@ -1996,7 +1999,8 @@
     @media (max-width: 640px) {
       .brand-name, .tele-city { display: none; }
       .dock-sep { display: none; }
-      .dock-telemetry { font-size: 0.66rem; gap: 6px; }
+      .dock-left { gap: 8px; }
+      .dock-telemetry { font-size: 0.67rem; gap: 6px; }
       .hero { padding-top: 86px; min-height: auto; }
       .hero-divider { display: none; }
       .hero-actions .btn { flex: 1 1 100%; }
@@ -2005,30 +2009,39 @@
       .photo-orbit { padding: 9px; border-radius: 30px; }
       .photos img { border-radius: 22px; }
 
-      .svc-grid { grid-template-columns: 1fr; }
-      .proj, .proj-grid.exhibition .proj:nth-child(-n+4) { grid-column: 1 / -1; padding: 22px; }
+      .svc-grid { grid-template-columns: minmax(0, 1fr); }
+      .proj, .proj-grid.exhibition .proj:nth-child(-n+4) { grid-column: 1 / -1; padding: 20px; }
 
+      .work-controls { width: 100%; }
       .filters, .sorts {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        max-width: calc(100vw - 36px);
-        padding-bottom: 4px;
-        scrollbar-width: none;
+        flex-wrap: wrap;
+        overflow-x: visible;
+        max-width: 100%;
+        padding-bottom: 0;
+        gap: 7px;
       }
-      .filters::-webkit-scrollbar, .sorts::-webkit-scrollbar { display: none; }
+      .filter { padding: 7px 13px; font-size: 0.84rem; }
+      .sort-btn { padding: 5px 11px; font-size: 0.78rem; }
       .filter, .sort-btn, .sort-label { flex: none; white-space: nowrap; }
 
-      .tz { grid-template-columns: 1fr; }
-      .hire-shell { padding: 22px 18px; }
-      .include-card { padding: 20px; }
-      .foot-grid { grid-template-columns: 1fr; gap: 24px; }
-      .foot-bottom { justify-content: center; text-align: center; }
+      .tz { grid-template-columns: minmax(0, 1fr); }
+      .hire-shell { padding: 20px 16px; }
+      .contact-card { padding: 14px 15px; gap: 12px; }
+      .contact-card .ico { width: 40px; height: 40px; font-size: 1.05rem; }
+      .contact-card .val { font-size: 0.94rem; }
+      .include-card { padding: 18px 16px; }
+      .include-actions .btn { flex: 1 1 auto; }
+      .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .foot-bottom { justify-content: center; text-align: center; padding-bottom: 78px; }
       .pal-chip, .palette-foot > span:not(#pal-count) { display: none; }
       .stargaze-hud { gap: 10px; font-size: 0.72rem; }
     }
 
     @media (max-width: 440px) {
       .tele-loc, .tele-sep-loc { display: none; }
+      .dock-telemetry { font-size: 0.65rem; gap: 5px; }
+      .dock-actions { gap: 5px; }
+      .dock-actions .icon-pill, .dock-actions .kbd-btn { width: 35px; height: 35px; }
     }
 
     @media (hover: none) {
