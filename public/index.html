@@ -61,8 +61,8 @@
       --rim: rgba(255, 255, 255, 0.12);
       --rim-strong: rgba(255, 255, 255, 0.24);
       --rim-top: rgba(255, 255, 255, 0.22);
-      --blur: blur(26px) saturate(185%) brightness(1.04);
-      --blur-sm: blur(16px) saturate(170%);
+      --blur: blur(14px) saturate(155%) brightness(1.03);
+      --blur-sm: blur(10px) saturate(145%);
       --text: #eef2fa;
       --muted: #9aa8c4;
       --dim: #6c7a96;
@@ -2053,6 +2053,7 @@
       .js .reveal { opacity: 1; transform: none; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/immersive.css" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -2064,7 +2065,7 @@
 
   <!-- Stargaze mode exit HUD -->
   <div class="stargaze-hud" id="stargaze-hud" aria-hidden="true">
-    <span>Stargazing · move cursor to part stars · top-left dot writes in the sky</span>
+    <span>Stargazing · move cursor to part stars</span>
     <button type="button" id="stargaze-exit">Return · Esc</button>
   </div>
 
@@ -2693,11 +2694,19 @@
     (function () {
       if (!finePointer) return;
       var aura = $('#cursor-aura'), ax = -999, ay = -999, tx = -999, ty = -999, visible = false, raf = 0, lastPost = 0;
+      var hoverCard = null, cachedCard = null, cachedRect = null;
+      addEventListener('scroll', function () { cachedRect = null; }, { passive: true });
+      addEventListener('resize', function () { cachedRect = null; }, { passive: true });
       function loop() {
         raf = 0;
         ax += (tx - ax) * 0.14;
         ay += (ty - ay) * 0.14;
         if (aura) aura.style.transform = 'translate3d(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px,0)';
+        if (hoverCard) {
+          if (!cachedRect) cachedRect = hoverCard.getBoundingClientRect();
+          hoverCard.style.setProperty('--mx', (tx - cachedRect.left).toFixed(1) + 'px');
+          hoverCard.style.setProperty('--my', (ty - cachedRect.top).toFixed(1) + 'px');
+        }
         if (Math.abs(tx - ax) > 0.4 || Math.abs(ty - ay) > 0.4) raf = requestAnimationFrame(loop);
       }
       addEventListener('pointermove', function (e) {
@@ -2712,12 +2721,11 @@
           postBg({ type: 'pointer', x: tx, y: ty, active: true });
         }
 
-        // Update cursor coordinates on hovered glass cards
-        var card = e.target && e.target.closest ? e.target.closest('.glass-fx') : null;
-        if (card) {
-          var r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
-          card.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+        // Update cursor coordinates on hovered glass cards (rAF-throttled via loop)
+        hoverCard = e.target && e.target.closest ? e.target.closest('.glass-fx') : null;
+        if (hoverCard !== cachedCard) {
+          cachedCard = hoverCard;
+          cachedRect = hoverCard ? hoverCard.getBoundingClientRect() : null;
         }
       }, { passive: true });
 
@@ -3450,5 +3458,6 @@
     applyMotion();
   })();
   </script>
+  <script type="module" src="/assets/immersive.js"></script>
 </body>
 </html>
